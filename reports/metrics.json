@@ -1,0 +1,298 @@
+{
+  "data": "fraudTest.csv",
+  "eda": {
+    "transactions": 555719,
+    "fraud": 2145,
+    "fraud_rate": 0.0039,
+    "date_range": [
+      "2020-06-21 12:14:25",
+      "2020-12-31 23:59:34"
+    ],
+    "cards": 924,
+    "merchants": 693,
+    "median_amt_legit": 47.15,
+    "median_amt_fraud": 371.94
+  },
+  "split": {
+    "development": {
+      "rows": 389003,
+      "fraud": 1776,
+      "from": "2020-06-21 12:14:25",
+      "to": "2020-11-20 18:25:35"
+    },
+    "holdout": {
+      "rows": 166716,
+      "fraud": 369,
+      "from": "2020-11-20 18:26:42",
+      "to": "2020-12-31 23:59:34"
+    }
+  },
+  "cv": {
+    "Logistic Regression": {
+      "roc_auc_mean": 0.9697,
+      "roc_auc_std": 0.0046,
+      "pr_auc_mean": 0.5038,
+      "pr_auc_std": 0.0225,
+      "roc_auc_folds": [
+        0.9668,
+        0.9648,
+        0.9675,
+        0.9777,
+        0.9718
+      ]
+    },
+    "KNN": {
+      "roc_auc_mean": 0.9856,
+      "roc_auc_std": 0.0046,
+      "pr_auc_mean": 0.6533,
+      "pr_auc_std": 0.0212,
+      "roc_auc_folds": [
+        0.9834,
+        0.9801,
+        0.9824,
+        0.9912,
+        0.9909
+      ]
+    },
+    "Decision Tree": {
+      "roc_auc_mean": 0.9658,
+      "roc_auc_std": 0.009,
+      "pr_auc_mean": 0.8113,
+      "pr_auc_std": 0.0286,
+      "roc_auc_folds": [
+        0.9689,
+        0.9493,
+        0.9638,
+        0.9751,
+        0.9719
+      ]
+    },
+    "average_roc_auc": 0.9737
+  },
+  "ablation": {
+    "raw_features_only": {
+      "Logistic Regression": {
+        "roc_auc": 0.9165,
+        "pr_auc": 0.3126
+      },
+      "KNN": {
+        "roc_auc": 0.9623,
+        "pr_auc": 0.5122
+      },
+      "Decision Tree": {
+        "roc_auc": 0.9716,
+        "pr_auc": 0.7818
+      }
+    },
+    "raw_features_only_average_roc_auc": 0.9501,
+    "no_oversampling": {
+      "Logistic Regression": {
+        "roc_auc": 0.965,
+        "pr_auc": 0.6751
+      },
+      "KNN": {
+        "roc_auc": 0.9843,
+        "pr_auc": 0.615
+      },
+      "Decision Tree": {
+        "roc_auc": 0.939,
+        "pr_auc": 0.822
+      }
+    }
+  },
+  "threshold": {
+    "model": "Decision Tree",
+    "oof": {
+      "default_0.5": {
+        "threshold": 0.5,
+        "precision": 0.5783,
+        "recall": 0.888,
+        "f1": 0.7004,
+        "tp": 1577,
+        "fp": 1150,
+        "fn": 199,
+        "tn": 386077,
+        "alerts": 2727
+      },
+      "max_f1": {
+        "threshold": 0.9375,
+        "precision": 0.7945,
+        "recall": 0.8074,
+        "f1": 0.8009,
+        "tp": 1434,
+        "fp": 371,
+        "fn": 342,
+        "tn": 386856,
+        "alerts": 1805
+      },
+      "recall_at_least_80": {
+        "threshold": 0.9394,
+        "precision": 0.7969,
+        "recall": 0.8018,
+        "f1": 0.7993,
+        "tp": 1424,
+        "fp": 363,
+        "fn": 352,
+        "tn": 386864,
+        "alerts": 1787
+      }
+    },
+    "holdout": {
+      "default_0.5": {
+        "threshold": 0.5,
+        "precision": 0.4005,
+        "recall": 0.8618,
+        "f1": 0.5469,
+        "tp": 318,
+        "fp": 476,
+        "fn": 51,
+        "tn": 165871,
+        "alerts": 794
+      },
+      "max_f1": {
+        "threshold": 0.9375,
+        "precision": 0.6065,
+        "recall": 0.71,
+        "f1": 0.6542,
+        "tp": 262,
+        "fp": 170,
+        "fn": 107,
+        "tn": 166177,
+        "alerts": 432
+      },
+      "recall_at_least_80": {
+        "threshold": 0.9394,
+        "precision": 0.6065,
+        "recall": 0.71,
+        "f1": 0.6542,
+        "tp": 262,
+        "fp": 170,
+        "fn": 107,
+        "tn": 166177,
+        "alerts": 432
+      }
+    }
+  },
+  "holdout": {
+    "Logistic Regression": {
+      "roc_auc": 0.9541,
+      "pr_auc": 0.3684
+    },
+    "KNN": {
+      "roc_auc": 0.9898,
+      "pr_auc": 0.5931
+    },
+    "Decision Tree": {
+      "roc_auc": 0.974,
+      "pr_auc": 0.636
+    },
+    "average_roc_auc": 0.9726
+  },
+  "shap": {
+    "Decision Tree": [
+      {
+        "feature": "card_amt_24h_log",
+        "mean_abs_shap": 0.0826
+      },
+      {
+        "feature": "amt_log",
+        "mean_abs_shap": 0.0638
+      },
+      {
+        "feature": "is_night",
+        "mean_abs_shap": 0.0346
+      },
+      {
+        "feature": "cat_gas_transport",
+        "mean_abs_shap": 0.019
+      },
+      {
+        "feature": "amt_to_category_avg",
+        "mean_abs_shap": 0.0131
+      },
+      {
+        "feature": "card_tx_24h",
+        "mean_abs_shap": 0.0118
+      },
+      {
+        "feature": "cat_grocery_pos",
+        "mean_abs_shap": 0.0113
+      },
+      {
+        "feature": "card_tx_7d",
+        "mean_abs_shap": 0.0079
+      },
+      {
+        "feature": "secs_since_last_tx_log",
+        "mean_abs_shap": 0.0042
+      },
+      {
+        "feature": "age",
+        "mean_abs_shap": 0.0022
+      }
+    ],
+    "Logistic Regression": [
+      {
+        "feature": "card_amt_24h_log",
+        "mean_abs_shap": 2.7467
+      },
+      {
+        "feature": "card_tx_24h",
+        "mean_abs_shap": 1.222
+      },
+      {
+        "feature": "card_tx_7d",
+        "mean_abs_shap": 1.158
+      },
+      {
+        "feature": "is_night",
+        "mean_abs_shap": 1.033
+      },
+      {
+        "feature": "card_tx_1h",
+        "mean_abs_shap": 0.3994
+      },
+      {
+        "feature": "secs_since_last_tx_log",
+        "mean_abs_shap": 0.374
+      },
+      {
+        "feature": "cat_grocery_pos",
+        "mean_abs_shap": 0.2523
+      },
+      {
+        "feature": "gender_m",
+        "mean_abs_shap": 0.2475
+      },
+      {
+        "feature": "cat_gas_transport",
+        "mean_abs_shap": 0.2309
+      },
+      {
+        "feature": "dow",
+        "mean_abs_shap": 0.2306
+      }
+    ]
+  },
+  "anomaly": {
+    "Isolation Forest": {
+      "roc_auc": 0.9069,
+      "pr_auc": 0.0718,
+      "precision_at_k": 0.1436,
+      "k": 369
+    },
+    "Local Outlier Factor": {
+      "roc_auc": 0.6578,
+      "pr_auc": 0.0079,
+      "precision_at_k": 0.0325,
+      "k": 369
+    },
+    "Decision Tree (supervised, for reference)": {
+      "roc_auc": 0.974,
+      "pr_auc": 0.636,
+      "precision_at_k": 0.6477,
+      "k": 369
+    }
+  },
+  "runtime_seconds": 185.8
+}
