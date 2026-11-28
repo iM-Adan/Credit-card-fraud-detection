@@ -42,7 +42,7 @@ Thresholds are chosen on out-of-fold development predictions, then applied uncha
 |---|---|---|---|
 | Isolation Forest | 0.9069 | 0.0718 | 0.144 (k=369) |
 | Local Outlier Factor | 0.6578 | 0.0079 | 0.033 (k=369) |
-| Decision Tree (supervised, for reference) | 0.9740 | 0.6360 | 0.648 (k=369) |
+| Decision Tree (supervised, for reference) | 0.9740 | 0.6360 | 0.645 (k=369) |
 
 ## Top SHAP features (Decision Tree)
 

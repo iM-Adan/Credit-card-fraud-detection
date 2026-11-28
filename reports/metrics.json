@@ -290,9 +290,9 @@
     "Decision Tree (supervised, for reference)": {
       "roc_auc": 0.974,
       "pr_auc": 0.636,
-      "precision_at_k": 0.6477,
+      "precision_at_k": 0.645,
       "k": 369
     }
   },
-  "runtime_seconds": 185.8
+  "runtime_seconds": 259.9
 }

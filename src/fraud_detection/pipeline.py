@@ -187,8 +187,8 @@ def run(data: Path = config.DEFAULT_DATA, n_splits: int = 5, sample: float | Non
 
     report["runtime_seconds"] = round(time.time() - t_start, 1)
     report = _r(report)
-    (out / "metrics.json").write_text(json.dumps(report, indent=2))
-    (out / "RESULTS.md").write_text(results_markdown(report))
+    (out / "metrics.json").write_text(json.dumps(report, indent=2), encoding="utf-8")
+    (out / "RESULTS.md").write_text(results_markdown(report), encoding="utf-8")
     print(f"Done in {report['runtime_seconds']}s -> {out}/metrics.json, {out}/RESULTS.md")
     return report
 
